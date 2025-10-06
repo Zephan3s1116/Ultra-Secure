@@ -1,0 +1,11 @@
+[build]
+rustflags = [
+    "-C", "target-cpu=native",
+    "-C", "link-arg=-fstack-protector-strong",
+]
+
+[target.'cfg(target_os = "linux")']
+rustflags = ["-C", "link-arg=-Wl,-z,relro,-z,now"]
+
+[target.'cfg(target_os = "windows")']
+rustflags = ["-C", "link-arg=-Wl,--nxcompat"]

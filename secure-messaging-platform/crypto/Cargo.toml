@@ -1,0 +1,25 @@
+[package]
+name = "secure-messaging-crypto"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+secure-messaging-shared = { path = "../shared" }
+sodiumoxide = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+zeroize = "1.6"
+
+[features]
+default = ["post-quantum"]
+post-quantum = ["pqcrypto"]
+hardware-backend = []
+
+[dependencies.pqcrypto]
+optional = true
+version = "0.18"
+
+[dev-dependencies]
+proptest = "1.0"
